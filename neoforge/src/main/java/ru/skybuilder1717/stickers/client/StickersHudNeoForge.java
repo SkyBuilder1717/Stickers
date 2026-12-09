@@ -11,7 +11,7 @@ import ru.skybuilder1717.stickers.data.StickerManager;
 import java.util.List;
 
 public class StickersHudNeoForge {
-    public static void render(GuiGraphicsExtractor ctx, DeltaTracker ticker) {
+    public static void render(GuiGraphicsExtractor ctx) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.options.keyToggleGui.consumeClick()) return;
 

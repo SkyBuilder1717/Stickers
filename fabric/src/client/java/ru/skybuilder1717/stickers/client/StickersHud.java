@@ -9,7 +9,7 @@ import ru.skybuilder1717.stickers.data.StickerManager;
 import java.util.List;
 
 public class StickersHud {
-    static void extract(GuiGraphicsExtractor ctx, DeltaTracker tickCounter) {
+    static void extract(GuiGraphicsExtractor ctx) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.options.keyToggleGui.consumeClick()) return;
 

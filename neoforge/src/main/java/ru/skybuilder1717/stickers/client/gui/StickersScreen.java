@@ -80,8 +80,8 @@ public class StickersScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor ctx, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(ctx, mouseX, mouseY, delta);
+    public void extractRenderState(@NonNull GuiGraphicsExtractor ctx) {
+        super.extractRenderState(ctx);
 
         int cx = this.width / 2;
         int listX = cx - LIST_W / 2;

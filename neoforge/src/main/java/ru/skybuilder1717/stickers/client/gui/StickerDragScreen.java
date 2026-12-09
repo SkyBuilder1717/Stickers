@@ -20,11 +20,11 @@ public class StickerDragScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(@NonNull GuiGraphicsExtractor ctx, int mouseX, int mouseY, float partialTick) {}
+    public void extractBackground(@NonNull GuiGraphicsExtractor ctx) {}
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor ctx, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(ctx, mouseX, mouseY, partialTick);
+    public void extractRenderState(@NonNull GuiGraphicsExtractor ctx) {
+        super.extractRenderState(ctx);
 
         int sw = minecraft.getWindow().getGuiScaledWidth();
         int sh = minecraft.getWindow().getGuiScaledHeight();
@@ -130,6 +130,13 @@ public class StickerDragScreen extends Screen {
             return true;
         }
         return super.mouseDragged(event, dx, dy);
+    }
+
+    private double mouseX, mouseY;
+    @Override
+    public void mouseMoved(double mouseX, double mouseY) {
+        this.mouseX = mouseX;
+        this.mouseY = mouseY;
     }
 
     @Override

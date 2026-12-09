@@ -203,21 +203,21 @@ public class StickerEditScreen extends Screen {
         for (RightEntry e : rightEntries) {
             int sy = rightTopY + e.baseY() - rightScrollOff;
             e.w().setY(sy);
-            e.w().visible = sy + e.w().getHeight() > rightTopY && sy < rightTopY + rightH;
+            e.w().setVisible(sy + e.w().getHeight() > rightTopY && sy < rightTopY + rightH);
         }
     }
 
     @Override
-    public void extractBackground(@NonNull GuiGraphicsExtractor ctx, int mouseX, int mouseY, float a) {
-        super.extractBackground(ctx, mouseX, mouseY, a);
+    public void extractBackground(@NonNull GuiGraphicsExtractor ctx) {
+        super.extractBackground(ctx);
 
         ctx.fill(panelX, panelY, panelX + panelW, panelY + panelH, 0xCC111111);
         drawBorder(ctx, panelX, panelY, panelW, panelH, 0xFF676767);
     }
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor ctx, int mouseX, int mouseY, float a) {
-        super.extractRenderState(ctx, mouseX, mouseY, a);
+    public void extractRenderState(@NonNull GuiGraphicsExtractor ctx) {
+        super.extractRenderState(ctx);
 
         ctx.centeredText(this.font, this.title,
                 panelX + panelW / 2, panelY + 6, 0xFFFFFFFF);

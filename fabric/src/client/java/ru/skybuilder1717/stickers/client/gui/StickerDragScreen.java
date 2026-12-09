@@ -21,11 +21,11 @@ public class StickerDragScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(@NonNull GuiGraphicsExtractor ctx, int mouseX, int mouseY, float delta) {}
+    public void extractBackground(@NonNull GuiGraphicsExtractor ctx) {}
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor ctx, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(ctx, mouseX, mouseY, delta);
+    public void extractRenderState(@NonNull GuiGraphicsExtractor ctx) {
+        super.extractRenderState(ctx);
 
         int sw = Minecraft.getInstance().getWindow().getGuiScaledWidth();
         int sh = Minecraft.getInstance().getWindow().getGuiScaledHeight();

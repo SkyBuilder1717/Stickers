@@ -38,6 +38,8 @@ dependencies {
     implementation "net.neoforged:neoforge:${neo_version}"
     implementation 'com.google.code.gson:gson:2.14.0'
 
+    compileOnly 'org.lwjgl:lwjgl-glfw:3.4.1'
+
     common(project(path: ':common')) { transitive = false }
     shadowCommon(project(path: ':common')) { transitive = false }
 }
