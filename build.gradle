@@ -22,6 +22,11 @@ subprojects {
         targetCompatibility = JavaVersion.VERSION_25
     }
 
+    tasks.withType(AbstractArchiveTask).configureEach {
+        archiveBaseName.set("Stickers-${project.name}")
+        archiveVersion.set("${mod_version}+${minecraft_version}")
+    }
+
     tasks.withType(JavaCompile).configureEach {
         it.options.encoding = 'UTF-8'
         it.options.release.set(25)

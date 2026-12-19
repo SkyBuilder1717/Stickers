@@ -29,13 +29,16 @@ dependencies {
 	implementation project(':common')
 }
 
-processResources {
-	inputs.property 'version', project.version
+tasks.named('processResources', ProcessResources) {
+	inputs.property('version', project.version.toString())
 
 	filesMatching('fabric.mod.json') {
-		expand version: project.version
+		expand([
+				version: project.version.toString()
+		])
 	}
-	filteringCharset 'UTF-8'
+
+	filteringCharset = 'UTF-8'
 }
 
 tasks.withType(JavaCompile).configureEach {
